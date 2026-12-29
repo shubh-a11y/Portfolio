@@ -46,8 +46,9 @@ export default function IdentityBlock() {
                     {[
                         { id: '01', name: 'Home', href: '#' },
                         { id: '02', name: 'About Me', href: '#about-me' },
-                        { id: '03', name: 'Certifications', href: '#certifications' },
-                        { id: '04', name: 'My Projects', href: '#my-projects' }
+                        { id: '03', name: 'Coding Profiles', href: '#coding-profiles' },
+                        { id: '04', name: 'Certifications', href: '#certifications' },
+                        { id: '05', name: 'My Projects', href: '#my-projects' }
                     ].map((item) => (
                         <a
                             key={item.id}

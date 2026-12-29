@@ -8,7 +8,7 @@ export default function About() {
     const highlights = [
         {
             title: 'Problem Solver',
-            desc: '1700+ DSA and competitive programming problems solved across LeetCode, Codeforces, CodeChef, and GeeksforGeeks.',
+            desc: '2007 DSA and competitive programming problems solved across platforms (Codolio aggregate), including LeetCode, Codeforces, CodeChef, and GeeksforGeeks.',
             icon: <Zap className="w-5 h-5 text-accent" />
         },
         {

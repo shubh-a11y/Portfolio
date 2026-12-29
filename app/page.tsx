@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero/Hero";
 import About from "@/components/Sections/About";
 import Certifications from "@/components/Sections/Certifications";
+import CodingProfiles from "@/components/Sections/CodingProfiles";
 import Projects from "@/components/Sections/Projects";
 import TechStack from "@/components/Sections/TechStack";
 
@@ -11,6 +12,7 @@ export default function Home() {
       <div className="relative z-20 bg-black">
         <About />
         <TechStack />
+        <CodingProfiles />
         <Certifications />
         <Projects />
 
