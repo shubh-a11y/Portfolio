@@ -55,19 +55,33 @@ export default function SequencePlayer({ onLoadComplete, children }: { onLoadCom
         const render = (index: number) => {
             const canvas = canvasRef.current;
             const ctx = canvas?.getContext('2d');
-            // Use floor/round to get integer frame
-            const img = images[Math.round(index)];
+            if (!canvas || !ctx || images.length === 0) return;
 
-            if (canvas && ctx && img) {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
+            const clampedIndex = Math.max(0, Math.min(images.length - 1, Math.round(index)));
+            const img = images[clampedIndex];
+            if (!img) return;
 
-                const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
-                const x = (canvas.width / 2) - (img.width / 2) * scale;
-                const y = (canvas.height / 2) - (img.height / 2) * scale;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const targetWidth = Math.round(width * dpr);
+            const targetHeight = Math.round(height * dpr);
 
-                ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
+            if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+                canvas.width = targetWidth;
+                canvas.height = targetHeight;
             }
+
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.clearRect(0, 0, width, height);
+
+            const scale = Math.max(width / img.width, height / img.height);
+            const x = (width / 2) - (img.width / 2) * scale;
+            const y = (height / 2) - (img.height / 2) * scale;
+
+            ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
         };
 
         const unsubscribe = frameIndex.on("change", (latest) => {
@@ -76,22 +90,22 @@ export default function SequencePlayer({ onLoadComplete, children }: { onLoadCom
             }
         });
 
+        const handleResize = () => {
+            if (!isLoading && images.length > 0) {
+                render(frameIndex.get());
+            }
+        };
+
         if (!isLoading && images.length > 0) {
             render(frameIndex.get());
         }
 
-        return () => unsubscribe();
-    }, [frameIndex, isLoading, images]);
-
-    useEffect(() => {
-        const handleResize = () => {
-            if (!isLoading && images.length > 0) {
-                // Trigger re-render by forcing update or just valid check
-            }
-        };
         window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
-    }, [isLoading, images]);
+        return () => {
+            unsubscribe();
+            window.removeEventListener('resize', handleResize);
+        };
+    }, [frameIndex, isLoading, images]);
 
     return (
         <div ref={containerRef} className="h-[400vh] relative">

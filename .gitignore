@@ -43,3 +43,9 @@ next-env.d.ts
 
 # SCRIPTs
 /scripts
+
+/docs
+
+# Local video source & WebP animation backup (keep locally, do not commit)
+/public/portfolio_video.mp4
+/public/webp_sequence_2/
